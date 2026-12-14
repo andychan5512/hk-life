@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>香港生活 · 倒數日</title>
+<meta name="description" content="香港天氣、生活捷徑同倒數日，一個 App 睇晒。">
+<meta name="theme-color" content="#0a7d5c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAFgklEQVR42u2dzVITQRRGe6ZYmQwUvoV7n0FcGxZWiYSICCpsFJY+gfhTJX+WpYRYWi5MnsQ9zxEyrONCyliSwGTm3p7unnMqKyXdTc/J/bp7EhLdeLVkAMYxY4ZMAownZgqAygFUDkAOIFaAygHIAcQKUDkAOYBYAaByAHIAsQJUDkAOIFZgxPlKb9J/1dr3ypYDHHPi8s+UZQlyuKjF2KfYV4RYsahFq1fcqtqxPUVYkPphhng7meSIjOGh/ZC9ouetnp1hlxYr6euvk/6rvvMwpJqRPpJ/raetXv2Ler5Ete0lR5wI0hINM0bzo+xHVNt+aEuLTs4p2Fn21oyudhf1Lw1NOV6qy5HudgRmYdszRdLVrp2O6p+1/Ii9MEOwHXBFDtkr6pEf1sqGal+xGRqlh8a1THc7egOWfFhG57fQqhzpm453LYuN8HE3jB5VzjnSt1mv3+ntrf/+5davD1n8qL/wdQujWDzcX3NkN8P9XliQgqi1a91g+hVekNp8QadvOyxFVZelVA6wEivpO9vrAPs9Vgr/3+zDm5XUpoJYAX050vflVPiy+iVWSBZiBcALOS4fqPtF/agRTL+xg4c/U/vBOZjOJMxETr7+/viR5SacMSYyoDIJJcfK1Zf/9PaWjymTHDbC6DF2v5Ze7wd3WPx6s89UxePa+PCuhCQHjQD6EpMj2VouqEi+HyjYL1iJlaGNEuJHpgyNGZpk30bxSPYber+Cc+ccYxXJI40L4aLsh3b7seAnb5PNpp1dzGh2NpuOf4g62V9UM2NRe/Cxs6v0vyXkKlF8+JhCsifvR7K3aGHkwrGSPG+Kp4y1vhTrv6gfGra5eAhWHaSuqDUzjDFR/an8VnBwcKI+18+anloy2PqZ81f+sGh5qCpyaPvhrxn5FLGvha4cen4EYEZGS8py4h85NhRPGAeHwn4kT4Myw3F0F6Sy1xIzrMuhvcvfkLmiyUbTjz++ENAjqq9bunE1ODrJrwWUs+ZYt3pXcypF0KJsOZ6Uc8t78HGiJck6TlRbDqj6bgW8hm9NgMly8L5+IFYg0Fg5+yRwDD+7xiYouMohYoZgO8gRmhn4kUsOh8/2Na7l2acTbprw1wSB3QpUfLciDOd+VA4oXDmq+LdPOBYmVogVYgWQA4iVEGPl7Lhd5OmzrRUqR5gUNEOkBeQI04wS/Yir+AWc1u4NiV7Rs+M291aA3QqwW2G34u/IqRwwuXJwZ4WREyvESg455Oh3cu7c5pZXqOFO7laE9sS5zbiwKsRzDo9HLnjO0f/aLr0FcHG3InVd8YNzDgcWXCxIOecA5ABihVjx+pwjDPrfpl4Xzz1YIVYwQ/JZPsjh1FFPqYdgRa5x/1s7yEOw4t/3JIhey1f0EhkT9b8XffX3v7f1x2/1O8iIFWC3YqeXYRDzw4IUkAOIlWrHSv/H8RSnMvdbVI7KnM1MY8ZUP48c1TJjqmdxCCbal91DsHxmjPzgE2+Qf0Hq1Pv0I897ibwa+bWtsVsJYbei1BqxAsgBOdYcxAqxQuUAYgWIFWKFWAEqB5WDygEsSIFYIVaIFSBWAIgVYiVza659jRfv6LDZfkSsALFCrLBbAXYrQKwQKy7vVtirsFchVoBYIVbYrQC7FSBWiBViBYgVIFaIFWIFiBUAYoVYIVaAWAFihVghVoDKQeWgcgALUiBWiJXKxQqfePNr/L594m3+7qrISC+3I9VyljaL96U9ftn2szw3FvmOyfmFwjO7sKrUcpZeivelPX7Z9q+eh9G3Jkh9z+TNArNwc2FVqeXsvRTpS3v8su1nmYeLx/ydRyzLwYfdCnDOAcgBxApQOQA5AIgVoHIAcgCxAlQOQA4gVoDKAcgBxApQOZgCQA4gVoDKARb4DT2UIUXUp9GeAAAAAElFTkSuQmCC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="香港生活">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+ --bg:#f5f5f7;--card:#ffffff;--card2:#fafafc;--ink:#1d1d1f;--muted:#707070;--hair:#e3e3e6;
+ --accent:#0a7d5c;--accent-soft:#e2f2ec;--on-accent:#ffffff;--danger:#d70015;
+ --glass:rgba(255,255,255,.62);--glass-border:rgba(255,255,255,.75);--bubble:rgba(255,255,255,.92);
+ --shadow:0 10px 34px rgba(0,0,0,.10);
+}
+html[data-theme="green"]{--accent:#1d9e57;--accent-soft:#e2f5e8}
+html[data-theme="blue"]{--accent:#0066cc;--accent-soft:#e3eefb}
+html[data-theme="pink"]{--accent:#d6336c;--accent-soft:#fbe7ef}
+html[data-theme="purple"]{--accent:#7d3fc4;--accent-soft:#efe7fa}
+html[data-theme="yellow"]{--accent:#b7791f;--accent-soft:#fbf0da}
+html[data-dark="1"]{
+ --bg:#000000;--card:#1c1c1e;--card2:#2c2c2e;--ink:#f5f5f7;--muted:#a1a1a6;--hair:#38383a;
+ --accent-soft:#14342a;--glass:rgba(38,38,40,.62);--glass-border:rgba(255,255,255,.16);
+ --bubble:rgba(84,84,88,.85);--shadow:0 10px 34px rgba(0,0,0,.55);
+}
+html[data-dark="1"][data-theme="green"]{--accent-soft:#123324}
+html[data-dark="1"][data-theme="blue"]{--accent-soft:#12283f}
+html[data-dark="1"][data-theme="pink"]{--accent-soft:#3a1624}
+html[data-dark="1"][data-theme="purple"]{--accent-soft:#2a1a40}
+html[data-dark="1"][data-theme="yellow"]{--accent-soft:#3a2c10}
+html,body{margin:0;padding:0}
+body{
+ background:var(--bg);color:var(--ink);
+ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang HK","PingFang TC","Hiragino Sans","Noto Sans TC","Noto Sans JP",sans-serif;
+ font-size:17px;line-height:1.45;letter-spacing:-.2px;
+ transition:background .35s,color .35s;
+}
+#app{max-width:640px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(118px + env(safe-area-inset-bottom))}
+.page{display:none;animation:pagein .32s ease}
+.page.on{display:block}
+@keyframes pagein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:34px;font-weight:800;letter-spacing:-.8px;margin:4px 0 2px}
+.sub{color:var(--muted);font-size:15px;margin:0 0 18px}
+.card{background:var(--card);border-radius:28px;padding:20px;margin:0 0 14px;transition:background .35s}
+.card h2{font-size:15px;font-weight:700;color:var(--muted);margin:0 0 12px;letter-spacing:.2px}
+.hero{background:linear-gradient(150deg,var(--accent),#123f63);color:#fff;border-radius:28px;padding:22px;margin:0 0 14px;position:relative;overflow:hidden}
+.hero .city{font-size:15px;opacity:.85;font-weight:600}
+.hero .temp{font-size:76px;font-weight:800;letter-spacing:-2.5px;line-height:1.05}
+.hero .cond{font-size:19px;font-weight:700}
+.hero .range{opacity:.88;font-size:15px;margin-top:2px}
+.hero .wx-emoji{position:absolute;right:16px;top:14px;font-size:56px;line-height:1}
+.wx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.wx-cell{background:rgba(255,255,255,.16);border-radius:18px;padding:10px 12px;min-width:0}
+.wx-cell .k{font-size:12px;opacity:.85;font-weight:600}
+.wx-cell .v{font-size:19px;font-weight:800;white-space:nowrap}
+.advice{font-size:16px;line-height:1.55}
+.advice b{color:var(--accent)}
+.warn{background:#fff4e0;color:#7a4a00;border-radius:18px;padding:12px 16px;margin:0 0 14px;font-weight:700;font-size:15px}
+html[data-dark="1"] .warn{background:#3a2c10;color:#ffd88a}
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.day{background:var(--card2);border-radius:18px;padding:12px;text-align:center;min-width:0}
+.day .d{font-size:13px;color:var(--muted);font-weight:700}
+.day .e{font-size:28px;margin:4px 0}
+.day .t{font-weight:800;font-size:15px}
+.day .r{font-size:13px;color:var(--muted)}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.link{display:flex;align-items:center;gap:12px;background:var(--card2);border-radius:20px;padding:14px;text-decoration:none;color:var(--ink);min-width:0;transition:transform .18s}
+.link:active{transform:scale(.97)}
+.link .ic{font-size:26px;flex:none}
+.link .tt{font-weight:700;font-size:16px;line-height:1.25}
+.link .ss{font-size:13px;color:var(--muted);line-height:1.3}
+.link .tx{min-width:0}
+.updated{font-size:13px;color:var(--muted);text-align:center;margin:4px 0 0}
+.btn{appearance:none;border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);font:inherit;font-weight:700;font-size:16px;padding:13px 22px;cursor:pointer;transition:transform .18s,opacity .18s}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:var(--accent-soft);color:var(--accent)}
+.btn.danger{background:transparent;color:var(--danger)}
+.btn.block{display:block;width:100%}
+.cd{background:var(--card);border-radius:28px;padding:18px 20px;margin:0 0 12px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:transform .18s,background .35s}
+.cd:active{transform:scale(.985)}
+.cd .badge{width:58px;height:58px;flex:none;border-radius:19px;display:flex;align-items:center;justify-content:center;font-size:30px}
+.cd .mid{flex:1;min-width:0}
+.cd .name{font-weight:800;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cd .meta{color:var(--muted);font-size:14px}
+.cd .num{text-align:right;flex:none}
+.cd .num .n{font-size:40px;font-weight:800;letter-spacing:-1.5px;line-height:1}
+.cd .num .u{font-size:13px;color:var(--muted);font-weight:700}
+.cd.past{opacity:.55}
+.empty{text-align:center;padding:38px 22px;color:var(--muted)}
+.empty .big{font-size:52px;margin-bottom:8px}
+.empty p{margin:0 0 18px;font-size:16px}
+.seg{display:flex;background:var(--card2);border-radius:999px;padding:4px;gap:2px}
+.seg button{flex:1;appearance:none;border:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:700;padding:9px 4px;border-radius:999px;cursor:pointer;transition:background .22s,color .22s;white-space:nowrap}
+.seg button.on{background:var(--card);box-shadow:0 2px 10px rgba(0,0,0,.10)}
+html[data-dark="1"] .seg button.on{background:#48484a}
+.setrow{margin:0 0 18px}
+.setrow:last-child{margin-bottom:0}
+.setrow .lab{font-weight:700;font-size:16px;margin:0 0 9px}
+.swatches{display:flex;gap:12px;flex-wrap:wrap}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0;transition:transform .18s}
+.sw:active{transform:scale(.9)}
+.sw.on{border-color:var(--ink)}
+.about{color:var(--muted);font-size:14px;line-height:1.6}
+#nav{
+ position:fixed;left:50%;transform:translateX(-50%);
+ bottom:calc(14px + env(safe-area-inset-bottom));
+ width:min(430px,calc(100vw - 28px));height:72px;border-radius:999px;
+ background:var(--glass);border:1px solid var(--glass-border);
+ backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
+ box-shadow:0 10px 34px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.55);
+ display:flex;touch-action:none;user-select:none;-webkit-user-select:none;z-index:50;
+}
+#bubble{position:absolute;top:5px;left:5px;height:62px;border-radius:999px;background:var(--bubble);box-shadow:0 4px 16px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.7);will-change:transform;pointer-events:none}
+.tab{flex:1;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:none;border:0;font:inherit;color:var(--muted);cursor:pointer;padding:0}
+.tab .ti{font-size:23px;line-height:1.15}
+.tab .tl{font-size:12px;font-weight:700}
+.tab.on{color:var(--accent)}
+#sheet-wrap{position:fixed;inset:0;z-index:60;display:none}
+#sheet-wrap.on{display:block}
+#scrim{position:absolute;inset:0;background:rgba(0,0,0,.38);opacity:0;transition:opacity .28s}
+#sheet-wrap.on #scrim{opacity:1}
+#sheet{
+ position:absolute;left:50%;bottom:0;transform:translate(-50%,105%);
+ width:min(640px,100vw);max-height:92dvh;overflow-y:auto;
+ background:var(--card);border-radius:30px 30px 0 0;
+ padding:14px 22px calc(24px + env(safe-area-inset-bottom));
+ transition:transform .34s cubic-bezier(.32,.72,.24,1);
+}
+#sheet-wrap.on #sheet{transform:translate(-50%,0)}
+.grab{width:42px;height:5px;border-radius:99px;background:var(--hair);margin:0 auto 14px}
+#sheet h2{font-size:24px;font-weight:800;margin:0 0 16px;letter-spacing:-.5px}
+.frow{margin:0 0 16px}
+.frow label{display:block;font-weight:700;font-size:15px;margin:0 0 8px}
+.frow input[type="text"],.frow input[type="date"]{
+ width:100%;font:inherit;font-size:17px;color:var(--ink);
+ background:var(--card2);border:1px solid var(--hair);border-radius:16px;padding:13px 16px;outline:none;
+}
+.frow input:focus{border-color:var(--accent)}
+.catgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cat{appearance:none;border:2px solid var(--hair);background:var(--card2);color:var(--ink);border-radius:18px;padding:10px 2px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:border-color .2s,transform .15s}
+.cat .ce{display:block;font-size:24px;margin-bottom:2px}
+.cat.on{border-color:var(--accent);background:var(--accent-soft)}
+.cat:active{transform:scale(.95)}
+.sheet-btns{display:flex;gap:10px;margin-top:20px}
+.sheet-btns .btn{flex:1}
+@media (max-width:380px){.hero .temp{font-size:62px}.wx-cell .v{font-size:16px}h1{font-size:30px}}
+</style>
+</head>
+<body>
+<main id="app">
+ <section class="page on" id="page-life">
+  <h1 data-i18n="lifeTitle">香港生活</h1>
+  <p class="sub" id="dateline"></p>
+  <div id="warnbox"></div>
+  <div class="hero" id="hero">
+   <div class="wx-emoji" id="wx-emoji">🌤️</div>
+   <div class="city" data-i18n="hk">香港</div>
+   <div class="temp" id="wx-temp">--°</div>
+   <div class="cond" id="wx-cond">載入天氣中…</div>
+   <div class="range" id="wx-range"></div>
+   <div class="wx-grid">
+    <div class="wx-cell"><div class="k" data-i18n="feels">體感</div><div class="v" id="wx-feels">--</div></div>
+    <div class="wx-cell"><div class="k" data-i18n="rain">降雨機會</div><div class="v" id="wx-rain">--</div></div>
+    <div class="wx-cell"><div class="k" data-i18n="humidity">濕度</div><div class="v" id="wx-hum">--</div></div>
+    <div class="wx-cell"><div class="k" data-i18n="wind">風速</div><div class="v" id="wx-wind">--</div></div>
+    <div class="wx-cell"><div class="k" data-i18n="aqi">空氣質素</div><div class="v" id="wx-aqi">--</div></div>
+    <div class="wx-cell"><div class="k">PM2.5</div><div class="v" id="wx-pm">--</div></div>
+   </div>
+  </div>
+  <div class="card">
+   <h2 data-i18n="adviceTitle">今日建議</h2>
+   <div class="advice" id="advice">…</div>
+  </div>
+  <div class="card">
+   <h2 data-i18n="forecastTitle">未來三日</h2>
+   <div class="days" id="days"></div>
+  </div>
+  <div class="card">
+   <h2 data-i18n="quickTitle">生活捷徑</h2>
+   <div class="links">
+    <a class="link" href="https://andychan5512.github.io/transit-eta/"><span class="ic">🚌</span><span class="tx"><span class="tt" data-i18n="busT">巴士到站</span><br><span class="ss" data-i18n="busS">即時到站時間</span></span></a>
+    <a class="link" href="https://www.google.com/maps/search/restaurants+near+me" target="_blank" rel="noopener"><span class="ic">🍜</span><span class="tx"><span class="tt" data-i18n="foodT">附近食嘢</span><br><span class="ss" data-i18n="foodS">地圖搵餐廳</span></span></a>
+    <a class="link" href="https://www.urbtix.hk/" target="_blank" rel="noopener"><span class="ic">🎫</span><span class="tx"><span class="tt">URBTIX</span><br><span class="ss" data-i18n="urbS">演唱會 · 表演門票</span></span></a>
+    <a class="link" href="https://www.ticketflap.com/" target="_blank" rel="noopener"><span class="ic">⚽</span><span class="tx"><span class="tt">Ticketflap</span><br><span class="ss" data-i18n="tfS">球賽 · 活動門票</span></span></a>
+    <a class="link" href="https://www.hko.gov.hk/tc/index.html" target="_blank" rel="noopener"><span class="ic">🌦️</span><span class="tx"><span class="tt" data-i18n="hkoT">天文台</span><br><span class="ss" data-i18n="hkoS">警告 · 詳細預報</span></span></a>
+    <a class="link" href="https://www.google.com/maps/search/supermarket+near+me" target="_blank" rel="noopener"><span class="ic">🛒</span><span class="tx"><span class="tt" data-i18n="shopT">附近超市</span><br><span class="ss" data-i18n="shopS">買餸買日用品</span></span></a>
+   </div>
+  </div>
+  <div id="next-cd"></div>
+  <p class="updated" id="updated"></p>
+ </section>
+
+ <section class="page" id="page-count">
+  <h1 data-i18n="countTitle">倒數日</h1>
+  <p class="sub" data-i18n="countSub">演唱會、旅行、生日，重要日子唔好錯過。</p>
+  <div id="cd-list"></div>
+  <button class="btn block" id="add-btn" data-i18n="addEvent">＋ 新增倒數日</button>
+ </section>
+
+ <section class="page" id="page-settings">
+  <h1 data-i18n="settingsTitle">設定</h1>
+  <p class="sub" data-i18n="settingsSub">外觀同語言，揀你鍾意嘅。</p>
+  <div class="card">
+   <div class="setrow">
+    <p class="lab" data-i18n="appearance">外觀</p>
+    <div class="seg" id="seg-appearance">
+     <button data-v="auto" data-i18n="auto">跟隨系統</button>
+     <button data-v="light" data-i18n="light">淺色</button>
+     <button data-v="dark" data-i18n="dark">深色</button>
+    </div>
+   </div>
+   <div class="setrow">
+    <p class="lab" data-i18n="theme">主題顏色</p>
+    <div class="swatches" id="swatches"></div>
+   </div>
+   <div class="setrow">
+    <p class="lab" data-i18n="language">語言</p>
+    <div class="seg" id="seg-lang">
+     <button data-v="zh">繁體中文</button>
+     <button data-v="en">English</button>
+     <button data-v="ja">日本語</button>
+    </div>
+   </div>
+  </div>
+  <div class="card">
+   <h2 data-i18n="aboutTitle">關於</h2>
+   <div class="about" data-i18n="aboutText">天氣資料來自 Open-Meteo 同香港天文台，空氣質素來自 Open-Meteo。倒數日同設定儲存喺你部手機本機，唔會上傳。門票連結會開官方網站。</div>
+  </div>
+ </section>
+</main>
+
+<nav id="nav" aria-label="tabs">
+ <div id="bubble"></div>
+ <button class="tab on" data-page="life"><span class="ti">🏙️</span><span class="tl" data-i18n="tabLife">生活</span></button>
+ <button class="tab" data-page="count"><span class="ti">⏳</span><span class="tl" data-i18n="tabCount">倒數日</span></button>
+ <button class="tab" data-page="settings"><span class="ti">⚙️</span><span class="tl" data-i18n="tabSettings">設定</span></button>
+</nav>
+
+<div id="sheet-wrap">
+ <div id="scrim"></div>
+ <div id="sheet" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <h2 id="sheet-title">新增倒數日</h2>
+  <div class="frow">
+   <label for="f-name" data-i18n="evName">名稱</label>
+   <input type="text" id="f-name" maxlength="40" placeholder="例如：Gareth.T 演唱會">
+  </div>
+  <div class="frow">
+   <label for="f-date" data-i18n="evDate">日期</label>
+   <input type="date" id="f-date">
+  </div>
+  <div class="frow">
+   <label data-i18n="evCat">類別</label>
+   <div class="catgrid" id="catgrid"></div>
+  </div>
+  <div class="frow">
+   <label data-i18n="evColour">顏色</label>
+   <div class="swatches" id="ev-swatches"></div>
+  </div>
+  <div class="sheet-btns">
+   <button class="btn ghost" id="f-cancel" data-i18n="cancel">取消</button>
+   <button class="btn" id="f-save" data-i18n="save">儲存</button>
+  </div>
+  <div class="sheet-btns" id="del-row" style="display:none">
+   <button class="btn danger block" id="f-delete" data-i18n="deleteEv">刪除呢個倒數日</button>
+  </div>
+ </div>
+</div>
+<script>
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+
+var I18N={
+zh:{lifeTitle:"香港生活",hk:"香港",feels:"體感",rain:"降雨機會",humidity:"濕度",wind:"風速",aqi:"空氣質素",
+adviceTitle:"今日建議",forecastTitle:"未來三日",quickTitle:"生活捷徑",busT:"巴士到站",busS:"即時到站時間",
+foodT:"附近食嘢",foodS:"地圖搵餐廳",urbS:"演唱會 · 表演門票",tfS:"球賽 · 活動門票",hkoT:"天文台",hkoS:"警告 · 詳細預報",
+shopT:"附近超市",shopS:"買餸買日用品",countTitle:"倒數日",countSub:"演唱會、旅行、生日，重要日子唔好錯過。",
+addEvent:"＋ 新增倒數日",settingsTitle:"設定",settingsSub:"外觀同語言，揀你鍾意嘅。",appearance:"外觀",
+auto:"跟隨系統",light:"淺色",dark:"深色",theme:"主題顏色",language:"語言",aboutTitle:"關於",
+aboutText:"天氣資料來自 Open-Meteo 同香港天文台，空氣質素來自 Open-Meteo。倒數日同設定儲存喺你部手機本機，唔會上傳。門票連結會開官方網站。",
+tabLife:"生活",tabCount:"倒數日",tabSettings:"設定",evName:"名稱",evDate:"日期",evCat:"類別",evColour:"顏色",
+cancel:"取消",save:"儲存",deleteEv:"刪除呢個倒數日",addTitle:"新增倒數日",editTitle:"編輯倒數日",
+loading:"載入天氣中…",wxFail:"天氣載入唔到，撳下面再試。",retry:"再試一次",updated:"更新於",
+daysUnit:"日",today:"就係今日！",tomorrow:"聽日就係！",pastAgo:"日前",nextCd:"下一個倒數日",
+emptyT:"仲未有倒數日",emptyS:"加低演唱會、旅行或者生日，之後日日睇住佢接近。",
+examples:"加幾個例子試吓",needName:"請輸入名稱",needDate:"請揀日期",
+catConcert:"演唱會",catTrip:"旅行",catBirthday:"生日",catOther:"其他",
+exConcert:"演唱會",exTrip:"去旅行",exBirthday:"生日",
+aqGood:"良好",aqMod:"中等",aqUSG:"對敏感人士不健康",aqBad:"不健康",aqVBad:"非常不健康",aqHaz:"危害健康",
+warnNow:"天文台現正發出警告",
+advUmbrella:"記得<b>帶遮</b>，今日有機會落雨。",advNoUmbrella:"今日落雨機會低，唔使帶遮都得。",
+advHot:"天氣炎熱，著短袖、記得飲水同防曬。",advWarm:"天氣溫暖，短袖加薄外套就夠。",
+advCool:"有啲涼，著長袖或者加件外套。",advCold:"天氣寒冷，記得著厚啲，頸巾都用得着。",
+advWindy:"風勢頗大，小心高空物件。",advHumid:"濕度高，會覺得焗，著透氣啲嘅衫。"},
+en:{lifeTitle:"HK Life",hk:"Hong Kong",feels:"Feels like",rain:"Rain chance",humidity:"Humidity",wind:"Wind",aqi:"Air quality",
+adviceTitle:"Today's advice",forecastTitle:"Next 3 days",quickTitle:"Quick links",busT:"Bus arrivals",busS:"Live ETA",
+foodT:"Food nearby",foodS:"Find restaurants",urbS:"Concerts · shows",tfS:"Matches · events",hkoT:"Observatory",hkoS:"Warnings · forecast",
+shopT:"Supermarket",shopS:"Groceries nearby",countTitle:"Countdown",countSub:"Concerts, trips and birthdays — never miss the day.",
+addEvent:"＋ Add countdown",settingsTitle:"Settings",settingsSub:"Appearance and language, your way.",appearance:"Appearance",
+auto:"Auto",light:"Light",dark:"Dark",theme:"Theme colour",language:"Language",aboutTitle:"About",
+aboutText:"Weather from Open-Meteo and the Hong Kong Observatory; air quality from Open-Meteo. Countdowns and settings are stored only on this device. Ticket links open the official sites.",
+tabLife:"Life",tabCount:"Countdown",tabSettings:"Settings",evName:"Name",evDate:"Date",evCat:"Category",evColour:"Colour",
+cancel:"Cancel",save:"Save",deleteEv:"Delete this countdown",addTitle:"Add countdown",editTitle:"Edit countdown",
+loading:"Loading weather…",wxFail:"Couldn't load weather. Tap to retry.",retry:"Retry",updated:"Updated",
+daysUnit:"days",today:"Today!",tomorrow:"Tomorrow!",pastAgo:"days ago",nextCd:"Next countdown",
+emptyT:"No countdowns yet",emptyS:"Add a concert, a trip or a birthday and watch it get closer every day.",
+examples:"Add some examples",needName:"Please enter a name",needDate:"Please pick a date",
+catConcert:"Concert",catTrip:"Trip",catBirthday:"Birthday",catOther:"Other",
+exConcert:"Concert",exTrip:"Trip",exBirthday:"Birthday",
+aqGood:"Good",aqMod:"Moderate",aqUSG:"Unhealthy for sensitive groups",aqBad:"Unhealthy",aqVBad:"Very unhealthy",aqHaz:"Hazardous",
+warnNow:"Observatory warning in force",
+advUmbrella:"Take an <b>umbrella</b> — rain is likely today.",advNoUmbrella:"Rain is unlikely today; no umbrella needed.",
+advHot:"It's hot — short sleeves, water and sunscreen.",advWarm:"Warm today — short sleeves and a light layer.",
+advCool:"A bit cool — long sleeves or a jacket.",advCold:"Cold today — dress warmly, scarf weather.",
+advWindy:"Quite windy — mind falling objects.",advHumid:"Very humid — wear something breathable."},
+ja:{lifeTitle:"香港ライフ",hk:"香港",feels:"体感",rain:"降水確率",humidity:"湿度",wind:"風速",aqi:"空気質",
+adviceTitle:"今日のおすすめ",forecastTitle:"3日間予報",quickTitle:"便利リンク",busT:"バス到着",busS:"リアルタイム",
+foodT:"近くの食事",foodS:"レストラン検索",urbS:"コンサート・公演",tfS:"試合・イベント",hkoT:"天文台",hkoS:"警報・予報",
+shopT:"近くのスーパー",shopS:"買い物",countTitle:"カウントダウン",countSub:"コンサート、旅行、誕生日。大切な日を忘れずに。",
+addEvent:"＋ カウントダウン追加",settingsTitle:"設定",settingsSub:"外観と言語を選べます。",appearance:"外観",
+auto:"自動",light:"ライト",dark:"ダーク",theme:"テーマカラー",language:"言語",aboutTitle:"について",
+aboutText:"天気は Open-Meteo と香港天文台、空気質は Open-Meteo のデータです。カウントダウンと設定はこの端末にのみ保存されます。チケットリンクは公式サイトを開きます。",
+tabLife:"ライフ",tabCount:"カウントダウン",tabSettings:"設定",evName:"名前",evDate:"日付",evCat:"カテゴリ",evColour:"カラー",
+cancel:"キャンセル",save:"保存",deleteEv:"このカウントダウンを削除",addTitle:"カウントダウン追加",editTitle:"カウントダウン編集",
+loading:"天気を読み込み中…",wxFail:"天気を読み込めませんでした。タップして再試行。",retry:"再試行",updated:"更新",
+daysUnit:"日",today:"今日です！",tomorrow:"明日です！",pastAgo:"日前",nextCd:"次のカウントダウン",
+emptyT:"まだカウントダウンがありません",emptyS:"コンサートや旅行、誕生日を追加して、毎日近づくのを楽しみましょう。",
+examples:"例を追加",needName:"名前を入力してください",needDate:"日付を選んでください",
+catConcert:"コンサート",catTrip:"旅行",catBirthday:"誕生日",catOther:"その他",
+exConcert:"コンサート",exTrip:"旅行",exBirthday:"誕生日",
+aqGood:"良好",aqMod:"普通",aqUSG:"敏感な人に不健康",aqBad:"不健康",aqVBad:"非常に不健康",aqHaz:"危険",
+warnNow:"天文台の警報が出ています",
+advUmbrella:"今日は雨の可能性が高いので<b>傘</b>を持って行きましょう。",advNoUmbrella:"今日は雨の可能性が低く、傘は不要です。",
+advHot:"暑いです。半袖、水分、日焼け止めを。",advWarm:"暖かいです。半袖＋薄手の羽織りで十分。",
+advCool:"少し涼しいです。長袖かジャケットを。",advCold:"寒いです。暖かくして、マフラーもおすすめ。",
+advWindy:"風が強いです。落下物に注意。",advHumid:"湿度が高く蒸し暑いです。通気性の良い服を。"}};
+
+var settings={appearance:"auto",theme:"default",lang:"zh"};
+try{var s=JSON.parse(localStorage.getItem("hkLifeSettings")||"null");if(s)settings=Object.assign(settings,s);}catch(e){}
+function saveSettings(){try{localStorage.setItem("hkLifeSettings",JSON.stringify(settings));}catch(e){}}
+function t(k){return (I18N[settings.lang]&&I18N[settings.lang][k])||I18N.zh[k]||k;}
+
+var THEMES=[["default","#0a7d5c"],["green","#1d9e57"],["blue","#0066cc"],["pink","#d6336c"],["purple","#7d3fc4"],["yellow","#e0a100"]];
+var EV_COLOURS=["#0a7d5c","#0066cc","#d6336c","#7d3fc4","#e07b00","#d70015","#0a84a5","#5e5ce6"];
+var CATS=[["concert","🎤","catConcert"],["trip","✈️","catTrip"],["birthday","🎂","catBirthday"],["other","⭐","catOther"]];
+function catEmoji(c){for(var i=0;i<CATS.length;i++)if(CATS[i][0]===c)return CATS[i][1];return "⭐";}
+
+function applySettings(){
+ var dark=settings.appearance==="dark"||(settings.appearance==="auto"&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+ document.documentElement.setAttribute("data-dark",dark?"1":"0");
+ document.documentElement.setAttribute("data-theme",settings.theme);
+ document.documentElement.lang=settings.lang==="zh"?"zh-Hant":settings.lang;
+ $$("[data-i18n]").forEach(function(el){el.textContent=t(el.getAttribute("data-i18n"));});
+ $$("#seg-appearance button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-v")===settings.appearance);});
+ $$("#seg-lang button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-v")===settings.lang);});
+ $$("#swatches .sw").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-v")===settings.theme);});
+ renderDateline();renderCountdowns();renderAdvice();renderCats();
+}
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){if(settings.appearance==="auto")applySettings();});
+
+function renderDateline(){
+ var loc=settings.lang==="zh"?"zh-Hant-HK":settings.lang==="ja"?"ja-JP":"en-HK";
+ try{$("#dateline").textContent=new Intl.DateTimeFormat(loc,{timeZone:"Asia/Hong_Kong",year:"numeric",month:"long",day:"numeric",weekday:"long"}).format(new Date());}
+ catch(e){$("#dateline").textContent=new Date().toDateString();}
+}
+
+/* ---------- weather ---------- */
+var wx=null;
+var WX_CODES={0:["☀️","晴朗","Clear","快晴"],1:["🌤️","大致天晴","Mostly clear","おおむね晴れ"],2:["⛅","部分多雲","Partly cloudy","晴れ時々曇り"],3:["☁️","多雲","Overcast","曇り"],
+45:["🌫️","有霧","Fog","霧"],48:["🌫️","有霧","Fog","霧"],51:["🌦️","毛毛雨","Light drizzle","霧雨"],53:["🌦️","毛毛雨","Drizzle","霧雨"],55:["🌧️","毛毛雨","Drizzle","霧雨"],
+56:["🌧️","凍毛毛雨","Freezing drizzle","着氷性の霧雨"],57:["🌧️","凍毛毛雨","Freezing drizzle","着氷性の霧雨"],
+61:["🌧️","微雨","Light rain","小雨"],63:["🌧️","有雨","Rain","雨"],65:["🌧️","大雨","Heavy rain","大雨"],
+66:["🌧️","凍雨","Freezing rain","着氷性の雨"],67:["🌧️","凍雨","Freezing rain","着氷性の雨"],
+71:["🌨️","微雪","Light snow","小雪"],73:["🌨️","有雪","Snow","雪"],75:["❄️","大雪","Heavy snow","大雪"],77:["🌨️","雪粒","Snow grains","雪あられ"],
+80:["🌦️","驟雨","Light showers","にわか雨"],81:["🌧️","驟雨","Showers","にわか雨"],82:["⛈️","大驟雨","Violent showers","激しいにわか雨"],
+85:["🌨️","陣雪","Snow showers","雪のにわか"],86:["🌨️","陣雪","Snow showers","雪のにわか"],
+95:["⛈️","雷暴","Thunderstorm","雷雨"],96:["⛈️","雷暴有雹","Thunderstorm, hail","雷雨・雹"],99:["⛈️","雷暴有雹","Thunderstorm, hail","雷雨・雹"]};
+function wxInfo(code){var w=WX_CODES[code]||["🌤️","—","—","—"];var i=settings.lang==="zh"?1:settings.lang==="en"?2:3;return{emoji:w[0],label:w[i]};}
+function aqLabel(a){if(a==null)return"--";if(a<=50)return t("aqGood");if(a<=100)return t("aqMod");if(a<=150)return t("aqUSG");if(a<=200)return t("aqBad");if(a<=300)return t("aqVBad");return t("aqHaz");}
+
+function loadWeather(){
+ $("#wx-cond").textContent=t("loading");
+ var lat=22.3193,lon=114.1694;
+ var u1="https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon+
+  "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m"+
+  "&hourly=precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max"+
+  "&timezone=Asia%2FHong_Kong&forecast_days=3";
+ var u2="https://air-quality-api.open-meteo.com/v1/air-quality?latitude="+lat+"&longitude="+lon+"&current=us_aqi,pm2_5";
+ var u3="https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=warnsum&lang="+(settings.lang==="en"?"en":"tc");
+ Promise.allSettled([fetch(u1).then(function(r){return r.json();}),fetch(u2).then(function(r){return r.json();}),fetch(u3).then(function(r){return r.json();})])
+ .then(function(res){
+  if(res[0].status!=="fulfilled"||!res[0].value.current)throw new Error("wx");
+  var d=res[0].value,c=d.current;
+  var nowH=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Hong_Kong"})).getHours();
+  var rainToday=(d.daily.precipitation_probability_max&&d.daily.precipitation_probability_max[0])||0;
+  var rainNow=rainToday;
+  if(d.hourly&&d.hourly.precipitation_probability){var v=d.hourly.precipitation_probability[nowH];if(v!=null)rainNow=Math.max(v,0);}
+  wx={temp:c.temperature_2m,feels:c.apparent_temperature,hum:c.relative_humidity_2m,code:c.weather_code,
+      wind:c.wind_speed_10m,rain:rainNow,rainToday:rainToday,
+      hi:d.daily.temperature_2m_max[0],lo:d.daily.temperature_2m_min[0],daily:d.daily,
+      aqi:(res[1].status==="fulfilled"&&res[1].value.current)?res[1].value.current.us_aqi:null,
+      pm:(res[1].status==="fulfilled"&&res[1].value.current)?res[1].value.current.pm2_5:null};
+  renderWeather();
+  var wb=$("#warnbox");wb.innerHTML="";
+  if(res[2].status==="fulfilled"&&res[2].value){
+   var names=[];var o=res[2].value;
+   Object.keys(o).forEach(function(k){if(o[k]&&o[k].name)names.push(o[k].name);});
+   if(names.length){var div=document.createElement("div");div.className="warn";div.textContent="⚠️ "+t("warnNow")+"："+names.join("、");wb.appendChild(div);}
+  }
+  var loc=settings.lang==="zh"?"zh-Hant-HK":settings.lang==="ja"?"ja-JP":"en-HK";
+  $("#updated").textContent=t("updated")+" "+new Intl.DateTimeFormat(loc,{timeZone:"Asia/Hong_Kong",hour:"2-digit",minute:"2-digit"}).format(new Date());
+ }).catch(function(){
+  $("#wx-cond").textContent=t("wxFail");
+  $("#advice").innerHTML="";
+  var b=document.createElement("button");b.className="btn ghost";b.textContent=t("retry");
+  b.onclick=loadWeather;$("#advice").appendChild(b);
+ });
+}
+function renderWeather(){
+ if(!wx)return;
+ var info=wxInfo(wx.code);
+ $("#wx-emoji").textContent=info.emoji;
+ $("#wx-temp").textContent=Math.round(wx.temp)+"°";
+ $("#wx-cond").textContent=info.label;
+ $("#wx-range").textContent="H "+Math.round(wx.hi)+"° · L "+Math.round(wx.lo)+"°";
+ $("#wx-feels").textContent=Math.round(wx.feels)+"°";
+ $("#wx-rain").textContent=Math.round(wx.rainToday)+"%";
+ $("#wx-hum").textContent=Math.round(wx.hum)+"%";
+ $("#wx-wind").textContent=Math.round(wx.wind)+" km/h";
+ $("#wx-aqi").textContent=wx.aqi==null?"--":Math.round(wx.aqi)+" "+aqLabel(wx.aqi);
+ $("#wx-pm").textContent=wx.pm==null?"--":Math.round(wx.pm);
+ var loc=settings.lang==="zh"?"zh-Hant-HK":settings.lang==="ja"?"ja-JP":"en-HK";
+ var html="";
+ for(var i=0;i<3;i++){
+  var dt=new Date();dt.setDate(dt.getDate()+i);
+  var dn=new Intl.DateTimeFormat(loc,{weekday:"short"}).format(dt);
+  var di=wxInfo(wx.daily.weather_code[i]);
+  html+='<div class="day"><div class="d">'+dn+'</div><div class="e">'+di.emoji+'</div><div class="t">'+
+   Math.round(wx.daily.temperature_2m_min[i])+"° – "+Math.round(wx.daily.temperature_2m_max[i])+'°</div><div class="r">💧 '+
+   Math.round((wx.daily.precipitation_probability_max[i]||0))+"%</div></div>";
+ }
+ $("#days").innerHTML=html;
+ renderAdvice();
+}
+function renderAdvice(){
+ if(!wx)return;
+ var parts=[];
+ parts.push((wx.rainToday>=40||[51,53,55,61,63,65,80,81,82,95,96,99].indexOf(wx.code)>=0)?t("advUmbrella"):t("advNoUmbrella"));
+ if(wx.temp>=30)parts.push(t("advHot"));else if(wx.temp>=24)parts.push(t("advWarm"));
+ else if(wx.temp>=18)parts.push(t("advCool"));else parts.push(t("advCold"));
+ if(wx.wind>=40)parts.push(t("advWindy"));
+ else if(wx.hum>=85&&wx.temp>=26)parts.push(t("advHumid"));
+ $("#advice").innerHTML=parts.join(" ");
+}
+
+/* ---------- countdowns ---------- */
+var events=[];
+try{events=JSON.parse(localStorage.getItem("hkLifeCountdowns")||"[]");if(!Array.isArray(events))events=[];}catch(e){events=[];}
+function saveEvents(){try{localStorage.setItem("hkLifeCountdowns",JSON.stringify(events));}catch(e){}}
+function hkToday(){var s=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Hong_Kong"});var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
+function daysUntil(dateStr){var p=dateStr.split("-");var d=new Date(+p[0],+p[1]-1,+p[2]);return Math.round((d-hkToday())/86400000);}
+function fmtDate(dateStr){
+ var p=dateStr.split("-");var d=new Date(+p[0],+p[1]-1,+p[2]);
+ var loc=settings.lang==="zh"?"zh-Hant-HK":settings.lang==="ja"?"ja-JP":"en-HK";
+ try{return new Intl.DateTimeFormat(loc,{year:"numeric",month:"long",day:"numeric",weekday:"short"}).format(d);}catch(e){return dateStr;}
+}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function cdCard(ev){
+ var d=daysUntil(ev.date);
+ var num,u;
+ if(d===0){num="🎉";u=t("today");}
+ else if(d===1){num="1";u=t("tomorrow");}
+ else if(d>1){num=String(d);u=t("daysUnit");}
+ else{num=String(-d);u=t("pastAgo");}
+ return '<div class="cd'+(d<0?" past":"")+'" data-id="'+ev.id+'" role="button" tabindex="0">'+
+  '<div class="badge" style="background:'+ev.colour+'22">'+catEmoji(ev.cat)+"</div>"+
+  '<div class="mid"><div class="name">'+esc(ev.name)+'</div><div class="meta">'+fmtDate(ev.date)+"</div></div>"+
+  '<div class="num"><div class="n" style="color:'+ev.colour+'">'+num+'</div><div class="u">'+u+"</div></div></div>";
+}
+function renderCountdowns(){
+ var sorted=events.slice().sort(function(a,b){
+  var da=daysUntil(a.date),db=daysUntil(b.date);
+  if(da>=0&&db>=0)return da-db;
+  if(da>=0)return -1;if(db>=0)return 1;
+  return db-da;
+ });
+ var list=$("#cd-list");
+ if(!sorted.length){
+  list.innerHTML='<div class="card empty"><div class="big">⏳</div><p><b>'+t("emptyT")+"</b><br>"+t("emptyS")+
+   '</p><button class="btn ghost" id="ex-btn">'+t("examples")+"</button></div>";
+  var eb=$("#ex-btn");if(eb)eb.onclick=addExamples;
+ }else{
+  list.innerHTML=sorted.map(cdCard).join("");
+  $$("#cd-list .cd").forEach(function(el){
+   el.onclick=function(){openSheet(el.getAttribute("data-id"));};
+  });
+ }
+ var next=sorted.filter(function(e){return daysUntil(e.date)>=0;})[0];
+ var nc=$("#next-cd");
+ if(next){nc.innerHTML='<div class="card"><h2>'+t("nextCd")+"</h2>"+cdCard(next)+"</div>";
+  var el=nc.querySelector(".cd");if(el){el.style.margin="0";el.onclick=function(){switchPage("count");};}
+ }else nc.innerHTML="";
+}
+function addExamples(){
+ function plus(days){var d=hkToday();d.setDate(d.getDate()+days);
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+ var now=Date.now();
+ events.push({id:"e"+now+"a",name:t("exConcert"),date:plus(30),cat:"concert",colour:"#d6336c"});
+ events.push({id:"e"+now+"b",name:t("exTrip"),date:plus(60),cat:"trip",colour:"#0066cc"});
+ events.push({id:"e"+now+"c",name:t("exBirthday"),date:plus(90),cat:"birthday",colour:"#e07b00"});
+ saveEvents();renderCountdowns();
+}
+
+/* ---------- sheet ---------- */
+var editingId=null,selCat="concert",selColour=EV_COLOURS[0];
+function renderCats(){
+ $("#catgrid").innerHTML=CATS.map(function(c){
+  return '<button type="button" class="cat'+(c[0]===selCat?" on":"")+'" data-cat="'+c[0]+'"><span class="ce">'+c[1]+"</span>"+t(c[2])+"</button>";
+ }).join("");
+ $$("#catgrid .cat").forEach(function(b){b.onclick=function(){selCat=b.getAttribute("data-cat");renderCats();};});
+ $("#ev-swatches").innerHTML=EV_COLOURS.map(function(c){
+  return '<button type="button" class="sw'+(c===selColour?" on":"")+'" data-c="'+c+'" style="background:'+c+'" aria-label="'+c+'"></button>';
+ }).join("");
+ $$("#ev-swatches .sw").forEach(function(b){b.onclick=function(){selColour=b.getAttribute("data-c");renderCats();};});
+}
+function openSheet(id){
+ editingId=id||null;
+ var ev=id?events.filter(function(e){return e.id===id;})[0]:null;
+ $("#sheet-title").textContent=ev?t("editTitle"):t("addTitle");
+ $("#f-name").value=ev?ev.name:"";
+ var d=hkToday();d.setDate(d.getDate()+7);
+ $("#f-date").value=ev?ev.date:(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"));
+ selCat=ev?ev.cat:"concert";selColour=ev?ev.colour:EV_COLOURS[0];
+ $("#del-row").style.display=ev?"flex":"none";
+ renderCats();
+ $("#sheet-wrap").classList.add("on");
+}
+function closeSheet(){$("#sheet-wrap").classList.remove("on");editingId=null;}
+$("#add-btn").onclick=function(){openSheet(null);};
+$("#f-cancel").onclick=closeSheet;
+$("#scrim").onclick=closeSheet;
+$("#f-save").onclick=function(){
+ var name=$("#f-name").value.trim(),date=$("#f-date").value;
+ if(!name){alert(t("needName"));return;}
+ if(!date){alert(t("needDate"));return;}
+ if(editingId){
+  events=events.map(function(e){return e.id===editingId?{id:e.id,name:name,date:date,cat:selCat,colour:selColour}:e;});
+ }else{
+  events.push({id:"e"+Date.now(),name:name,date:date,cat:selCat,colour:selColour});
+ }
+ saveEvents();renderCountdowns();closeSheet();
+};
+$("#f-delete").onclick=function(){
+ events=events.filter(function(e){return e.id!==editingId;});
+ saveEvents();renderCountdowns();closeSheet();
+};
+
+/* ---------- settings controls ---------- */
+$("#swatches").innerHTML=THEMES.map(function(th){
+ return '<button type="button" class="sw" data-v="'+th[0]+'" style="background:'+th[1]+'" aria-label="'+th[0]+'"></button>';
+}).join("");
+$$("#swatches .sw").forEach(function(b){b.onclick=function(){settings.theme=b.getAttribute("data-v");saveSettings();applySettings();};});
+$$("#seg-appearance button").forEach(function(b){b.onclick=function(){settings.appearance=b.getAttribute("data-v");saveSettings();applySettings();};});
+$$("#seg-lang button").forEach(function(b){b.onclick=function(){settings.lang=b.getAttribute("data-v");saveSettings();applySettings();renderWeather();loadWeather();};});
+
+/* ---------- liquid glass nav ---------- */
+var pages=["life","count","settings"],curPage=0;
+var nav=$("#nav"),bubble=$("#bubble"),tabs=$$(".tab");
+function bubbleTo(i,animate){
+ var w=nav.clientWidth,tw=(w-10)/3;
+ bubble.style.width=tw+"px";
+ bubble.style.transition=animate?"transform .38s cubic-bezier(.3,1.25,.4,1)":"none";
+ bubble.style.transform="translateX("+(i*tw)+"px)";
+}
+function switchPage(name){
+ curPage=pages.indexOf(name);
+ pages.forEach(function(p,i){
+  $("#page-"+p).classList.toggle("on",i===curPage);
+  tabs[i].classList.toggle("on",i===curPage);
+ });
+ bubbleTo(curPage,true);
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+tabs.forEach(function(tab,i){tab.addEventListener("click",function(){if(!dragMoved)switchPage(pages[i]);});});
+var dragging=false,dragMoved=false,dragStartX=0,dragStartI=0;
+nav.addEventListener("pointerdown",function(e){
+ dragging=true;dragMoved=false;dragStartX=e.clientX;dragStartI=curPage;
+ nav.setPointerCapture(e.pointerId);
+});
+nav.addEventListener("pointermove",function(e){
+ if(!dragging)return;
+ var dx=e.clientX-dragStartX;
+ if(Math.abs(dx)>6)dragMoved=true;
+ if(!dragMoved)return;
+ var w=nav.clientWidth,tw=(w-10)/3;
+ var x=dragStartI*tw+dx;
+ var max=2*tw;
+ if(x<0)x=x*0.35;if(x>max)x=max+(x-max)*0.35;
+ bubble.style.transition="none";
+ bubble.style.transform="translateX("+x+"px)";
+ var nearest=Math.max(0,Math.min(2,Math.round(x/tw)));
+ tabs.forEach(function(tab,i){tab.classList.toggle("on",i===nearest);});
+});
+function endDrag(e){
+ if(!dragging)return;dragging=false;
+ if(dragMoved){
+  var w=nav.clientWidth,tw=(w-10)/3;
+  var x=dragStartI*tw+(e.clientX-dragStartX);
+  var nearest=Math.max(0,Math.min(2,Math.round(x/tw)));
+  switchPage(pages[nearest]);
+  setTimeout(function(){dragMoved=false;},50);
+ }
+}
+nav.addEventListener("pointerup",endDrag);
+nav.addEventListener("pointercancel",function(){dragging=false;bubbleTo(curPage,true);});
+window.addEventListener("resize",function(){bubbleTo(curPage,false);});
+
+/* ---------- init ---------- */
+applySettings();
+bubbleTo(0,false);
+loadWeather();
+setInterval(loadWeather,30*60*1000);
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}
+</script>
+</body>
+</html>
